@@ -1,0 +1,2 @@
+[32mINFO    [0m api.base_client:base_client.py:21 Отправляем POST запрос на: http://localhost:8000/api/search/track-click
+[32mINFO    [0m api.base_client:base_client.py:25 Тело запроса (Body): {'query': 'тест', 'result_id': 2, 'result_type': 'branch'}

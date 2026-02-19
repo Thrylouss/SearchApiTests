@@ -1,0 +1,2 @@
+2026-02-19 16:12:24,184 - INFO - Отправляем GET запрос на: http://localhost:8000/api/search
+2026-02-19 16:12:24,184 - INFO - Параметры запроса (Query): {'q': '<script>alert(1)</script>'}

@@ -1,0 +1,2 @@
+2026-02-19 16:08:34,763 - INFO - Отправляем GET запрос на: http://localhost:8000/api/search/popular
+2026-02-19 16:08:34,763 - INFO - Параметры запроса (Query): {'period': 'week'}

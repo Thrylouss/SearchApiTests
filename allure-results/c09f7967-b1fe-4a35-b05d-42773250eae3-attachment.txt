@@ -1,0 +1,1 @@
+2026-02-19 16:10:14,358 - INFO - Отправляем POST запрос на: http://localhost:8000/api/search/track-click
