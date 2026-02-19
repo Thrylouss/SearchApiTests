@@ -1,0 +1,210 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"
+Тест 20: Страница за пределами результатов.
+Ожидаемый результат: 200, data=[], meta.total корректный
+","4098","test_out_of_bounds_page","tests","Thu Feb 19 11:11:54 UTC 2026","broken","Thu Feb 19 11:11:58 UTC 2026","TestSearchPagination","test_search","",""
+"
+Проверка устойчивости основного поиска к SQL/XSS инъекциям.
+Главное правило безопасности: сервер НЕ должен падать с 500 ошибкой.
+Он должен либо вернуть 200 (и пустой/отфильтрованный список), либо 422 (ошибка валидации).
+","4082","test_search_injections['; DROP TABLE branches; ---\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u0442\u0435\u0441\u0442: \u043a\u043b\u0430\u0441\u0441\u0438\u0447\u0435\u0441\u043a\u0430\u044f SQL-\u0438\u043d\u044a\u0435\u043a\u0446\u0438\u044f \u043d\u0430 \u0440\u0430\u0437\u0440\u0443\u0448\u0435\u043d\u0438\u0435]","tests","Thu Feb 19 11:12:32 UTC 2026","broken","Thu Feb 19 11:12:36 UTC 2026","TestSearchSecurity","test_security","",""
+"
+Тест 23: Сортировка по геолокации.
+Входные данные: q=&lat=41.311&long=69.279.
+Ожидаемый результат: Ближайшие филиалы первыми.
+","4101","test_geolocation_sorting","tests","Thu Feb 19 11:12:07 UTC 2026","broken","Thu Feb 19 11:12:11 UTC 2026","TestSearchFilteringAndSorting","test_search","",""
+"Тесты 48, 49: Негативные сценарии валидации.","4083","test_correct_validation_errors[params0-422-\u0422\u0435\u0441\u0442 48: \u0417\u0430\u043f\u0440\u043e\u0441 < 2 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432]","tests","Thu Feb 19 11:09:20 UTC 2026","broken","Thu Feb 19 11:09:24 UTC 2026","TestSearchCorrect","test_correct_popular","",""
+"
+Проверка успешного сохранения клика для разных типов результатов.
+Ожидаемый результат: 200, success=true[cite: 40].
+","4094","test_track_click_valid_types[branch-\u0422\u0435\u0441\u0442 60: \u0422\u0440\u0435\u043a\u0438\u043d\u0433 \u043a\u043b\u0438\u043a\u0430 \u043f\u043e \u0444\u0438\u043b\u0438\u0430\u043b\u0443 [cite: 40]]","tests","Thu Feb 19 11:09:57 UTC 2026","broken","Thu Feb 19 11:10:01 UTC 2026","TestTrackClick","test_history_and_tracking","",""
+"
+Проверка негативных сценариев валидации параметров для автодополнения.
+","4089","test_suggest_validation_errors[params1-422-\u0422\u0435\u0441\u0442 42: \u0417\u0430\u043f\u0440\u043e\u0441 < 2 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432 (\u043e\u0436\u0438\u0434\u0430\u0435\u0442\u0441\u044f \u043e\u0448\u0438\u0431\u043a\u0430)]","tests","Thu Feb 19 11:12:57 UTC 2026","broken","Thu Feb 19 11:13:01 UTC 2026","TestSearchSuggest","test_suggest","",""
+"
+Проверка того, что эндпоинт успешно находит результаты по различным параметрам.
+","4091","test_search_valid_queries[\u043a\u043e\u0444\u0435-\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u0447\u0430\u0441\u0442\u0438\u0447\u043d\u043e\u043c\u0443 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u044e]","tests","Thu Feb 19 11:10:39 UTC 2026","broken","Thu Feb 19 11:10:43 UTC 2026","TestBasicSearch","test_search","",""
+"
+Проверка того, что эндпоинт успешно находит результаты по различным параметрам.
+","4077","test_search_valid_queries[\u041d\u0430\u0432\u043e\u0438-\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u0430\u0434\u0440\u0435\u0441\u0443]","tests","Thu Feb 19 11:11:00 UTC 2026","broken","Thu Feb 19 11:11:04 UTC 2026","TestBasicSearch","test_search","",""
+"
+Тест 22: Фильтр по категории.
+Входные данные: q=кофе&category_id=1.
+Ожидаемый результат: Только филиалы из категории 1.
+","4101","test_category_filter","tests","Thu Feb 19 11:12:03 UTC 2026","broken","Thu Feb 19 11:12:07 UTC 2026","TestSearchFilteringAndSorting","test_search","",""
+"
+Проверка устойчивости основного поиска к SQL/XSS инъекциям.
+Главное правило безопасности: сервер НЕ должен падать с 500 ошибкой.
+Он должен либо вернуть 200 (и пустой/отфильтрованный список), либо 422 (ошибка валидации).
+","4098","test_search_injections[<script>alert(1)</script>-\u0422\u0435\u0441\u0442 82: XSS \u0432 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0435 q [cite: 49]]","tests","Thu Feb 19 11:12:24 UTC 2026","broken","Thu Feb 19 11:12:28 UTC 2026","TestSearchSecurity","test_security","",""
+"Тесты 48, 49: Негативные сценарии валидации.","4060","test_correct_validation_errors[params1-422-\u0422\u0435\u0441\u0442 49: \u0417\u0430\u043f\u0440\u043e\u0441 > 255 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432]","","Thu Feb 19 11:08:50 UTC 2026","passed","Thu Feb 19 11:08:54 UTC 2026","","","",""
+"
+Тесты 56, 57: Негативные проверки параметров.
+Ожидаемый результат: 422
+","4082","test_popular_validation_errors[params1-max 50-\u0422\u0435\u0441\u0442 57: \u041b\u0438\u043c\u0438\u0442 > 50]","tests","Thu Feb 19 11:09:53 UTC 2026","broken","Thu Feb 19 11:09:57 UTC 2026","TestSearchPopular","test_correct_popular","",""
+"
+Проверка устойчивости основного поиска к SQL/XSS инъекциям.
+Главное правило безопасности: сервер НЕ должен падать с 500 ошибкой.
+Он должен либо вернуть 200 (и пустой/отфильтрованный список), либо 422 (ошибка валидации).
+","4099","test_search_injections[%-\u0422\u0435\u0441\u0442 83: LIKE wildcard \u0438\u043d\u044a\u0435\u043a\u0446\u0438\u044f [cite: 49]]","tests","Thu Feb 19 11:12:28 UTC 2026","broken","Thu Feb 19 11:12:32 UTC 2026","TestSearchSecurity","test_security","",""
+"
+Проверка того, что эндпоинт успешно находит результаты по различным параметрам.
+","4081","test_search_valid_queries[\u043a\u0430\u0444\u0435-\u041f\u043e\u0438\u0441\u043a \u0441 \u043e\u043f\u0435\u0447\u0430\u0442\u043a\u043e\u0439 (fuzzy) \u0432\u043c\u0435\u0441\u0442\u043e '\u043a\u043e\u0444\u0435']","tests","Thu Feb 19 11:11:08 UTC 2026","broken","Thu Feb 19 11:11:12 UTC 2026","TestBasicSearch","test_search","",""
+"
+Тест-кейс 9: Пустой результат при несуществующем запросе.
+","4065","test_search_empty_result","tests","Thu Feb 19 11:11:12 UTC 2026","broken","Thu Feb 19 11:11:17 UTC 2026","TestBasicSearch","test_search","",""
+"
+Тест 25: Дедупликация по team_id.
+Ожидаемый результат: Только 1 филиал от этой команды.
+","4090","test_deduplication_by_team_id","tests","Thu Feb 19 11:12:15 UTC 2026","broken","Thu Feb 19 11:12:19 UTC 2026","TestSearchFilteringAndSorting","test_search","",""
+"
+Проверка негативных сценариев валидации параметров для автодополнения.
+","4090","test_suggest_validation_errors[params0-422-\u0422\u0435\u0441\u0442 41: \u041b\u0438\u043c\u0438\u0442 > 10 (\u043e\u0436\u0438\u0434\u0430\u0435\u0442\u0441\u044f \u043e\u0448\u0438\u0431\u043a\u0430)]","tests","Thu Feb 19 11:12:53 UTC 2026","broken","Thu Feb 19 11:12:57 UTC 2026","TestSearchSuggest","test_suggest","",""
+"
+Тест 52: Кастомный лимит.
+Ожидаемый результат: popular.length <= 10.
+","4041","test_popular_custom_limit","tests","Thu Feb 19 11:09:32 UTC 2026","broken","Thu Feb 19 11:09:36 UTC 2026","TestSearchPopular","test_correct_popular","",""
+"
+Проверка того, что эндпоинт успешно находит результаты по различным параметрам.
+","4101","test_search_valid_queries[\u043a\u0430\u043f\u0443\u0447\u0438\u043d\u043e-\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044e \u0442\u043e\u0432\u0430\u0440\u0430]","tests","Thu Feb 19 11:10:52 UTC 2026","broken","Thu Feb 19 11:10:56 UTC 2026","TestBasicSearch","test_search","",""
+"
+Проверка того, что эндпоинт успешно находит результаты по различным параметрам.
+","4086","test_search_valid_queries[choyxona-\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044e \u043d\u0430 \u0443\u0437\u0431\u0435\u043a\u0441\u043a\u043e\u043c]","tests","Thu Feb 19 11:10:43 UTC 2026","broken","Thu Feb 19 11:10:47 UTC 2026","TestBasicSearch","test_search","",""
+"
+Проверка негативных сценариев: некорректные входные данные
+должны возвращать статус 422 и соответствующее сообщение об ошибке.
+","4099","test_search_validation_errors[params4-max 50-\u0422\u0435\u0441\u0442 15: per_page > 50]","tests","Thu Feb 19 11:11:33 UTC 2026","broken","Thu Feb 19 11:11:38 UTC 2026","TestSearchValidation","test_search","",""
+"
+Проверка успешного сохранения клика для разных типов результатов.
+Ожидаемый результат: 200, success=true[cite: 40].
+","4069","test_track_click_valid_types[discount-\u0422\u0435\u0441\u0442 62: \u0422\u0440\u0435\u043a\u0438\u043d\u0433 \u043a\u043b\u0438\u043a\u0430 \u043f\u043e \u0441\u043a\u0438\u0434\u043a\u0435 [cite: 40]]","tests","Thu Feb 19 11:10:06 UTC 2026","broken","Thu Feb 19 11:10:10 UTC 2026","TestTrackClick","test_history_and_tracking","",""
+"Негативные сценарии валидации тела запроса[cite: 40].","4096","test_track_click_validation_errors[payload1-422-\u0422\u0435\u0441\u0442 64: \u0411\u0435\u0437 \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u043f\u043e\u043b\u0435\u0439 (\u043f\u0443\u0441\u0442\u043e\u0439 body) [cite: 40]]","tests","Thu Feb 19 11:10:14 UTC 2026","broken","Thu Feb 19 11:10:18 UTC 2026","TestTrackClick","test_history_and_tracking","",""
+"
+Проверка негативных сценариев: некорректные входные данные
+должны возвращать статус 422 и соответствующее сообщение об ошибке.
+","4049","test_search_validation_errors[params0-\u043e\u0448\u0438\u0431\u043a\u0430 \u0432\u0430\u043b\u0438\u0434\u0430\u0446\u0438\u0438-\u0422\u0435\u0441\u0442 11: \u0411\u0435\u0437 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0430 q]","tests","Thu Feb 19 11:11:17 UTC 2026","broken","Thu Feb 19 11:11:21 UTC 2026","TestSearchValidation","test_search","",""
+"
+Проверка негативных сценариев: некорректные входные данные
+должны возвращать статус 422 и соответствующее сообщение об ошибке.
+","4104","test_search_validation_errors[params2-\u043d\u0435 \u0434\u043e\u043b\u0436\u0435\u043d \u043f\u0440\u0435\u0432\u044b\u0448\u0430\u0442\u044c 255-\u0422\u0435\u0441\u0442 13: \u0421\u043b\u0438\u0448\u043a\u043e\u043c \u0434\u043b\u0438\u043d\u043d\u044b\u0439 \u0437\u0430\u043f\u0440\u043e\u0441]","tests","Thu Feb 19 11:11:25 UTC 2026","broken","Thu Feb 19 11:11:29 UTC 2026","TestSearchValidation","test_search","",""
+"
+Проверка успешного сохранения клика для разных типов результатов.
+Ожидаемый результат: 200, success=true[cite: 40].
+","4096","test_track_click_valid_types[product-\u0422\u0435\u0441\u0442 61: \u0422\u0440\u0435\u043a\u0438\u043d\u0433 \u043a\u043b\u0438\u043a\u0430 \u043f\u043e \u0442\u043e\u0432\u0430\u0440\u0443 [cite: 40]]","tests","Thu Feb 19 11:10:01 UTC 2026","broken","Thu Feb 19 11:10:05 UTC 2026","TestTrackClick","test_history_and_tracking","",""
+"
+Тест 45: Запрос без опечатки.
+Входные данные: q=кофе.
+Ожидаемый результат: 200, corrected=null или совпадает с original.
+","4081","test_correct_no_typo","tests","Thu Feb 19 11:09:15 UTC 2026","broken","Thu Feb 19 11:09:20 UTC 2026","TestSearchCorrect","test_correct_popular","",""
+"Тесты 48, 49: Негативные сценарии валидации.","4056","test_correct_validation_errors[params1-422-\u0422\u0435\u0441\u0442 49: \u0417\u0430\u043f\u0440\u043e\u0441 > 255 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432]","tests","Thu Feb 19 11:09:24 UTC 2026","broken","Thu Feb 19 11:09:28 UTC 2026","TestSearchCorrect","test_correct_popular","",""
+"
+Тесты 77, 78: Очистить всю историю[cite: 47].
+","4091","test_clear_all_history","tests","Thu Feb 19 11:10:31 UTC 2026","broken","Thu Feb 19 11:10:35 UTC 2026","TestSearchHistory","test_history_and_tracking","",""
+"
+Тесты 37, 38, 39: Автодополнение по валидному запросу, проверка структуры и лимита по умолчанию.
+Входные данные: q=ko
+Ожидаемый результат: 200, массив suggestions, наличие text и type, длина <= 5.
+","4101","test_suggest_valid_structure_and_default_limit","tests","Thu Feb 19 11:12:45 UTC 2026","broken","Thu Feb 19 11:12:49 UTC 2026","TestSearchSuggest","test_suggest","",""
+"
+Тест 19: Указана страница и размер.
+Ожидаемый результат: meta.current_page = 2, data.length <= 5
+","4076","test_custom_pagination","tests","Thu Feb 19 11:11:50 UTC 2026","broken","Thu Feb 19 11:11:54 UTC 2026","TestSearchPagination","test_search","",""
+"
+Проверка того, что эндпоинт успешно находит результаты по различным параметрам.
+","4102","test_search_valid_queries[\u0434\u043e\u0441\u0442\u0430\u0432\u043a\u0430-\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u043a\u043b\u044e\u0447\u0435\u0432\u044b\u043c \u0441\u043b\u043e\u0432\u0430\u043c]","tests","Thu Feb 19 11:11:04 UTC 2026","broken","Thu Feb 19 11:11:08 UTC 2026","TestBasicSearch","test_search","",""
+"
+Тест 43: SearchService недоступен.
+Ожидаемый результат: 503, ""Search service not available"".
+Этот тест пропускается, так как его запуск зависит от состояния инфраструктуры.
+","0","test_suggest_service_unavailable","tests","Thu Feb 19 11:13:01 UTC 2026","skipped","Thu Feb 19 11:13:01 UTC 2026","TestSearchSuggest","test_suggest","",""
+"Негативные сценарии валидации тела запроса[cite: 40].","4059","test_track_click_validation_errors[payload0-422-\u0422\u0435\u0441\u0442 63: \u041d\u0435\u0432\u0430\u043b\u0438\u0434\u043d\u044b\u0439 result_type [cite: 40]]","tests","Thu Feb 19 11:10:10 UTC 2026","broken","Thu Feb 19 11:10:14 UTC 2026","TestTrackClick","test_history_and_tracking","",""
+"
+Тесты 53, 54, 55: Валидные периоды.
+","4102","test_popular_valid_periods[week]","tests","Thu Feb 19 11:09:40 UTC 2026","broken","Thu Feb 19 11:09:45 UTC 2026","TestSearchPopular","test_correct_popular","",""
+"
+Проверка негативных сценариев: некорректные входные данные
+должны возвращать статус 422 и соответствующее сообщение об ошибке.
+","4104","test_search_validation_errors[params5-min 1-\u0422\u0435\u0441\u0442 16: page < 1]","tests","Thu Feb 19 11:11:38 UTC 2026","broken","Thu Feb 19 11:11:42 UTC 2026","TestSearchValidation","test_search","",""
+"
+Тест 40: Кастомный лимит.
+Входные данные: q=ko&limit=3
+Ожидаемый результат: Длина массива <= 3.
+","4084","test_suggest_custom_limit","tests","Thu Feb 19 11:12:49 UTC 2026","broken","Thu Feb 19 11:12:53 UTC 2026","TestSearchSuggest","test_suggest","",""
+"
+Тест 18: Первая страница (по умолчанию).
+Ожидаемый результат: meta.current_page = 1, meta.per_page = 20
+","4059","test_default_pagination","tests","Thu Feb 19 11:11:46 UTC 2026","broken","Thu Feb 19 11:11:50 UTC 2026","TestSearchPagination","test_search","",""
+"
+Тест 21: Проверка вычисления last_page.
+Ожидаемый результат: meta.last_page = ceil(total / 1)
+","4111","test_last_page_calculation","tests","Thu Feb 19 11:11:59 UTC 2026","broken","Thu Feb 19 11:12:03 UTC 2026","TestSearchPagination","test_search","",""
+"
+Тесты 51, 58, 59: Популярные запросы по умолчанию, проверка структуры и сортировки.
+Ожидаемый результат: 200, period=week, limit=5, массив отсортирован по убыванию.
+","4076","test_popular_default_behavior","tests","Thu Feb 19 11:09:28 UTC 2026","broken","Thu Feb 19 11:09:32 UTC 2026","TestSearchPopular","test_correct_popular","",""
+"
+Проверка негативных сценариев: некорректные входные данные
+должны возвращать статус 422 и соответствующее сообщение об ошибке.
+","4088","test_search_validation_errors[params6-min 1-\u0422\u0435\u0441\u0442 17: per_page < 1]","tests","Thu Feb 19 11:11:42 UTC 2026","broken","Thu Feb 19 11:11:46 UTC 2026","TestSearchValidation","test_search","",""
+"
+Тесты 56, 57: Негативные проверки параметров.
+Ожидаемый результат: 422
+","4076","test_popular_validation_errors[params0-\u043e\u0448\u0438\u0431\u043a\u0430 \u0432\u0430\u043b\u0438\u0434\u0430\u0446\u0438\u0438-\u0422\u0435\u0441\u0442 56: \u041d\u0435\u0432\u0430\u043b\u0438\u0434\u043d\u044b\u0439 \u043f\u0435\u0440\u0438\u043e\u0434 (year)]","tests","Thu Feb 19 11:09:49 UTC 2026","broken","Thu Feb 19 11:09:53 UTC 2026","TestSearchPopular","test_correct_popular","",""
+"
+Тесты 67, 68, 72: Получить историю, проверить лимит и сортировку[cite: 43].
+Для надежности теста сначала сделаем поисковый запрос, чтобы история точно не была пустой.
+","0","test_get_history_authorized","tests","Thu Feb 19 11:10:26 UTC 2026","broken","Thu Feb 19 11:10:26 UTC 2026","TestSearchHistory","test_history_and_tracking","",""
+"
+Тесты 73, 75: Удалить свою запись и несуществующую.
+","4103","test_delete_history_item","tests","Thu Feb 19 11:10:26 UTC 2026","broken","Thu Feb 19 11:10:31 UTC 2026","TestSearchHistory","test_history_and_tracking","",""
+"
+Тесты 44, 46, 47: Исправление опечатки, проверка полей original, confidence и source.
+Входные данные: q=кафе
+","4095","test_correct_typo","tests","Thu Feb 19 11:09:11 UTC 2026","broken","Thu Feb 19 11:09:15 UTC 2026","TestSearchCorrect","test_correct_popular","",""
+"
+Проверка негативных сценариев: некорректные входные данные
+должны возвращать статус 422 и соответствующее сообщение об ошибке.
+","4105","test_search_validation_errors[params3-\u043d\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442-\u0422\u0435\u0441\u0442 14: \u041d\u0435\u0432\u0430\u043b\u0438\u0434\u043d\u044b\u0439 category_id]","tests","Thu Feb 19 11:11:29 UTC 2026","broken","Thu Feb 19 11:11:33 UTC 2026","TestSearchValidation","test_search","",""
+"
+Проверка того, что эндпоинт успешно находит результаты по различным параметрам.
+","4105","test_search_valid_queries[KFC-\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u0442\u043e\u0447\u043d\u043e\u043c\u0443 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044e \u0444\u0438\u043b\u0438\u0430\u043b\u0430]","tests","Thu Feb 19 11:10:35 UTC 2026","broken","Thu Feb 19 11:10:39 UTC 2026","TestBasicSearch","test_search","",""
+"
+Тест 65: С JWT-авторизацией[cite: 40].
+Клик должен быть записан в историю (проверяем успешный ответ)[cite: 40].
+","4084","test_track_click_with_auth","tests","Thu Feb 19 11:10:18 UTC 2026","broken","Thu Feb 19 11:10:22 UTC 2026","TestTrackClick","test_history_and_tracking","",""
+"
+Проверка того, что эндпоинт успешно находит результаты по различным параметрам.
+","4065","test_search_valid_queries[\u0440\u0435\u0441\u0442\u043e\u0440\u0430\u043d\u044b-\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044e \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438]","tests","Thu Feb 19 11:10:47 UTC 2026","broken","Thu Feb 19 11:10:51 UTC 2026","TestBasicSearch","test_search","",""
+"
+Тест 84: Доступ к history без JWT[cite: 49].
+Убеждаемся, что неавторизованный пользователь не может читать чужие данные.
+","4087","test_access_history_without_jwt","tests","Thu Feb 19 11:12:36 UTC 2026","broken","Thu Feb 19 11:12:40 UTC 2026","TestSearchSecurity","test_security","",""
+"
+Проверка устойчивости основного поиска к SQL/XSS инъекциям.
+Главное правило безопасности: сервер НЕ должен падать с 500 ошибкой.
+Он должен либо вернуть 200 (и пустой/отфильтрованный список), либо 422 (ошибка валидации).
+","4089","test_search_injections[ OR 1=1-\u0422\u0435\u0441\u0442 81: SQL-\u0438\u043d\u044a\u0435\u043a\u0446\u0438\u044f \u0432 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0435 q [cite: 49]]","tests","Thu Feb 19 11:12:20 UTC 2026","broken","Thu Feb 19 11:12:24 UTC 2026","TestSearchSecurity","test_security","",""
+"
+Тест 24: Без геолокации.
+Входные данные: q=кофе.
+Ожидаемый результат: Сортировка по релевантности (_score).
+","4109","test_relevance_sorting_without_geo","tests","Thu Feb 19 11:12:11 UTC 2026","broken","Thu Feb 19 11:12:15 UTC 2026","TestSearchFilteringAndSorting","test_search","",""
+"
+Проверка того, что эндпоинт успешно находит результаты по различным параметрам.
+","4103","test_search_valid_queries[\u0441\u043a\u0438\u0434\u043a\u0430 50%-\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u044e \u0441\u043a\u0438\u0434\u043a\u0438]","tests","Thu Feb 19 11:10:56 UTC 2026","broken","Thu Feb 19 11:11:00 UTC 2026","TestBasicSearch","test_search","",""
+"
+Тест 85: Удаление чужой записи истории (IDOR уязвимость)[cite: 49].
+Ожидаемый результат: 404, ""Запись не найдена"" (фильтр по account_id).
+","4088","test_idor_delete_others_history","tests","Thu Feb 19 11:12:40 UTC 2026","broken","Thu Feb 19 11:12:45 UTC 2026","TestSearchSecurity","test_security","",""
+"Тест 70: Попытка получить историю без JWT-токена[cite: 43].","4075","test_get_history_unauthorized","tests","Thu Feb 19 11:10:22 UTC 2026","broken","Thu Feb 19 11:10:26 UTC 2026","TestSearchHistory","test_history_and_tracking","",""
+"
+Тесты 53, 54, 55: Валидные периоды.
+","4079","test_popular_valid_periods[month]","tests","Thu Feb 19 11:09:45 UTC 2026","broken","Thu Feb 19 11:09:49 UTC 2026","TestSearchPopular","test_correct_popular","",""
+"
+Тесты 53, 54, 55: Валидные периоды.
+","4077","test_popular_valid_periods[today]","tests","Thu Feb 19 11:09:36 UTC 2026","broken","Thu Feb 19 11:09:40 UTC 2026","TestSearchPopular","test_correct_popular","",""
+"Тест 50: SearchService недоступен (503)","0","test_correct_service_unavailable","tests","Thu Feb 19 11:09:28 UTC 2026","skipped","Thu Feb 19 11:09:28 UTC 2026","TestSearchCorrect","test_correct_popular","",""
+"
+Проверка негативных сценариев: некорректные входные данные
+должны возвращать статус 422 и соответствующее сообщение об ошибке.
+","4104","test_search_validation_errors[params1-\u043c\u0438\u043d\u0438\u043c\u0443\u043c 1 \u0441\u0438\u043c\u0432\u043e\u043b-\u0422\u0435\u0441\u0442 12: \u041f\u0443\u0441\u0442\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 q]","tests","Thu Feb 19 11:11:21 UTC 2026","broken","Thu Feb 19 11:11:25 UTC 2026","TestSearchValidation","test_search","",""

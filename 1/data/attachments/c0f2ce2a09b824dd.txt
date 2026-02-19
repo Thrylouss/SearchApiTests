@@ -1,0 +1,2 @@
+[32mINFO    [0m api.base_client:base_client.py:21 Отправляем GET запрос на: http://localhost:8000/api/search
+[32mINFO    [0m api.base_client:base_client.py:23 Параметры запроса (Query): {'q': 'рестораны'}

@@ -1,0 +1,1 @@
+2026-02-19 16:11:17,152 - INFO - Отправляем GET запрос на: http://localhost:8000/api/search

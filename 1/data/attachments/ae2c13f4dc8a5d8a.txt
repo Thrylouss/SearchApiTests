@@ -1,0 +1,1 @@
+2026-02-19 16:08:22,044 - INFO - Отправляем GET запрос на: http://localhost:8000/api/search/popular

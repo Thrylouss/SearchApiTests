@@ -1,0 +1,2 @@
+2026-02-19 16:08:55,988 - INFO - Отправляем POST запрос на: http://localhost:8000/api/search/track-click
+2026-02-19 16:08:55,988 - INFO - Тело запроса (Body): {'query': 'кофе', 'result_id': 1, 'result_type': 'product'}

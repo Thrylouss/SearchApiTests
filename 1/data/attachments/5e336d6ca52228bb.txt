@@ -1,0 +1,1 @@
+2026-02-19 16:10:31,104 - INFO - Отправляем DELETE запрос на: http://localhost:8000/api/search/history
